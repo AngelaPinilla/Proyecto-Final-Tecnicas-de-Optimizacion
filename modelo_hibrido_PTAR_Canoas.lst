@@ -1,0 +1,213 @@
+GAMS 50.4.1  84b10359 Aug 28, 2025          WEX-WEI x86 64bit/MS Windows - 11/11/25 22:39:23 Page 1
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+C o m p i l a t i o n
+
+
+   1  * OPTIMIZACIÓN DEL SISTEMA HÍBRIDO SOLAR–BIOGÁS
+   2  * Caso: PTAR Canoas (Soacha, Colombia)
+   3   
+   4  PARAMETERS
+   5      Hs          "Horas solares pico anuales [h/año]" /1644/
+   6      PR          "Performance ratio del sistema FV [-]" /0.8/
+   7      CF_BG       "Factor de planta del sistema de biogás [-]" /0.8/
+   8      Areq        "Área requerida por cada kWp instalado [m2/kWp]" /8/
+   9      Adisp       "Área disponible para instalación FV [m2]" /288300/
+  10      Epot_BG     "Energía máxima generable con biogás [kWh/año]" /68000000/
+  11      Dtot        "Demanda eléctrica total anual [kWh/año]" /110000000/;
+  12   
+  13  VARIABLES
+  14      P_PV        "Potencia instalada del sistema solar [kWp]"
+  15      P_BG        "Potencia instalada del sistema de biogás [kW]"
+  16      Z           "Energía total anual generada [kWh/año]"
+  17      Autosuf     "Porcentaje de autosuficiencia energética [%]";
+  18   
+  19  POSITIVE VARIABLES P_PV, P_BG;
+  20   
+  21  EQUATIONS
+  22      Obj         "Función objetivo: maximizar energía total generada"
+  23      Area        "Restricción de área disponible para paneles solares"
+  24      Biogas      "Restricción del potencial energético del biogás"
+  25      LimitesPV   "Límite máximo de potencia fotovoltaica"
+  26      LimitesBG   "Límite máximo de potencia por biogás";
+  27   
+  28  Obj..        Z =E= P_PV*Hs*PR + P_BG*CF_BG*8760;
+  29  Area..       P_PV*Areq =L= Adisp;
+  30  Biogas..     P_BG*CF_BG*8760 =L= Epot_BG;
+  31  LimitesPV..  P_PV =L= 36000;
+  32  LimitesBG..  P_BG =L= 9700;
+  33   
+  34  MODEL HIBRIDO /ALL/;
+  35  SOLVE HIBRIDO USING LP MAXIMIZING Z;
+  36   
+  37  Autosuf.L = (Z.L / Dtot) * 100;
+  38   
+  39  DISPLAY P_PV.L, P_BG.L, Z.L, Autosuf.L;
+  40   
+
+
+COMPILATION TIME     =        0.031 SECONDS      2 MB  50.4.1 84b10359 WEX-WEI
+GAMS 50.4.1  84b10359 Aug 28, 2025          WEX-WEI x86 64bit/MS Windows - 11/11/25 22:39:23 Page 2
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+Equation Listing    SOLVE HIBRIDO Using LP From line 35
+
+
+---- Obj  =E=  Función objetivo: maximizar energía total generada
+
+Obj..  - 1315.2*P_PV - 7008*P_BG + Z =E= 0 ; (LHS = 0)
+     
+
+---- Area  =L=  Restricción de área disponible para paneles solares
+
+Area..  8*P_PV =L= 288300 ; (LHS = 0)
+     
+
+---- Biogas  =L=  Restricción del potencial energético del biogás
+
+Biogas..  7008*P_BG =L= 68000000 ; (LHS = 0)
+     
+
+---- LimitesPV  =L=  Límite máximo de potencia fotovoltaica
+
+LimitesPV..  P_PV =L= 36000 ; (LHS = 0)
+     
+
+---- LimitesBG  =L=  Límite máximo de potencia por biogás
+
+LimitesBG..  P_BG =L= 9700 ; (LHS = 0)
+     
+GAMS 50.4.1  84b10359 Aug 28, 2025          WEX-WEI x86 64bit/MS Windows - 11/11/25 22:39:23 Page 3
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+Column Listing      SOLVE HIBRIDO Using LP From line 35
+
+
+---- P_PV  Potencia instalada del sistema solar [kWp]
+
+P_PV
+                (.LO, .L, .UP, .M = 0, 0, +INF, 0)
+    -1315.2     Obj
+        8       Area
+        1       LimitesPV
+
+
+---- P_BG  Potencia instalada del sistema de biogás [kW]
+
+P_BG
+                (.LO, .L, .UP, .M = 0, 0, +INF, 0)
+    -7008       Obj
+     7008       Biogas
+        1       LimitesBG
+
+
+---- Z  Energía total anual generada [kWh/año]
+
+Z
+                (.LO, .L, .UP, .M = -INF, 0, +INF, 0)
+        1       Obj
+
+GAMS 50.4.1  84b10359 Aug 28, 2025          WEX-WEI x86 64bit/MS Windows - 11/11/25 22:39:23 Page 4
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+Range Statistics    SOLVE HIBRIDO Using LP From line 35
+
+
+RANGE STATISTICS (ABSOLUTE NON-ZERO FINITE VALUES)
+
+RHS       [min, max] : [ 9.700E+03, 6.800E+07] - Zero values observed as well
+Bound     [min, max] : [        NA,        NA] - Zero values observed as well
+Matrix    [min, max] : [ 1.000E+00, 7.008E+03]
+
+GAMS 50.4.1  84b10359 Aug 28, 2025          WEX-WEI x86 64bit/MS Windows - 11/11/25 22:39:23 Page 5
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+Model Statistics    SOLVE HIBRIDO Using LP From line 35
+
+
+MODEL STATISTICS
+
+BLOCKS OF EQUATIONS           5     SINGLE EQUATIONS            5
+BLOCKS OF VARIABLES           3     SINGLE VARIABLES            3
+NON ZERO ELEMENTS             7
+
+
+GENERATION TIME      =        0.219 SECONDS      3 MB  50.4.1 84b10359 WEX-WEI
+GAMS 50.4.1  84b10359 Aug 28, 2025          WEX-WEI x86 64bit/MS Windows - 11/11/25 22:39:23 Page 6
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+Solution Report     SOLVE HIBRIDO Using LP From line 35
+
+
+               S O L V E      S U M M A R Y
+
+     MODEL   HIBRIDO             OBJECTIVE  Z
+     TYPE    LP                  DIRECTION  MAXIMIZE
+     SOLVER  CPLEX               FROM LINE  35
+
+**** SOLVER STATUS     1 Normal Completion
+**** MODEL STATUS      1 Optimal
+**** OBJECTIVE VALUE        115324800.0000
+
+ RESOURCE USAGE, LIMIT          0.016 10000000000.000
+ ITERATION COUNT, LIMIT         0    2147483647
+*** This solver runs with a demo license. No commercial use.
+--- GMO setup time: 0.00s
+--- GMO memory 0.50 Mb (peak 0.50 Mb)
+--- Dictionary memory 0.00 Mb
+--- Cplex 22.1.2.0 link memory 0.00 Mb (peak 0.00 Mb)
+--- Starting Cplex
+
+
+--- LP status (1): optimal.
+--- Cplex Time: 0.02sec (det. 0.00 ticks)
+
+
+Optimal solution found
+Objective:    115324800.000000
+
+
+                           LOWER          LEVEL          UPPER         MARGINAL
+
+---- EQU Obj                 .              .              .             1.0000      
+---- EQU Area              -INF       288000.0000    288300.0000          .          
+---- EQU Biogas            -INF      6.7977600E+7   6.8000000E+7          .          
+---- EQU LimitesPV         -INF        36000.0000     36000.0000      1315.2000      
+---- EQU LimitesBG         -INF         9700.0000      9700.0000      7008.0000      
+
+  Obj  Función objetivo: maximizar energía total generada
+  Area  Restricción de área disponible para paneles solares
+  Biogas  Restricción del potencial energético del biogás
+  LimitesPV  Límite máximo de potencia fotovoltaica
+  LimitesBG  Límite máximo de potencia por biogás
+
+                           LOWER          LEVEL          UPPER         MARGINAL
+
+---- VAR P_PV                .         36000.0000        +INF             .          
+---- VAR P_BG                .          9700.0000        +INF             .          
+---- VAR Z                 -INF      1.1532480E+8        +INF             .          
+
+  P_PV  Potencia instalada del sistema solar [kWp]
+  P_BG  Potencia instalada del sistema de biogás [kW]
+  Z  Energía total anual generada [kWh/año]
+
+
+**** REPORT SUMMARY :        0     NONOPT
+                             0 INFEASIBLE
+                             0  UNBOUNDED
+GAMS 50.4.1  84b10359 Aug 28, 2025          WEX-WEI x86 64bit/MS Windows - 11/11/25 22:39:23 Page 7
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+E x e c u t i o n
+
+
+----     39 VARIABLE P_PV.L                =    36000.000  Potencia instalada del sistema solar [kWp]
+            VARIABLE P_BG.L                =     9700.000  Potencia instalada del sistema de biogás [kW]
+            VARIABLE Z.L                   =  1.153248E+8  Energía total anual generada [kWh/año]
+            VARIABLE Autosuf.L             =      104.841  Porcentaje de autosuficiencia energética [%]
+
+
+EXECUTION TIME       =        0.594 SECONDS      3 MB  50.4.1 84b10359 WEX-WEI
+
+
+USER: GAMS Demo, for EULA and demo limitations see   G250531/0001CB-GEN
+      https://www.gams.com/latest/docs/UG%5FLicense.html         DC0000
+
+
+**** FILE SUMMARY
+
+Input      C:\Users\angel\OneDrive\Documentos\MENES\OPTIMIZACI�N\Proyecto Final\modelo_hibrido_PTAR_Canoas.gms
+Output     C:\Users\angel\OneDrive\Documentos\MENES\OPTIMIZACI�N\Proyecto Final\modelo_hibrido_PTAR_Canoas.lst

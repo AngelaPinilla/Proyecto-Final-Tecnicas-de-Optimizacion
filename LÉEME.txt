@@ -1,0 +1,10 @@
+Instrucciones de ejecución
+Abrir GAMS IDE o GAMS Studio.
+Crear un nuevo archivo modelo_hibrido_PTAR_Canoas.gms.
+Copiar el código del archivo denominado "PTAR" y guardar.
+Ejecutar el modelo (Run).
+Revisar los resultados en la ventana de salida:
+-Potencia solar óptima (kWp)
+-Potencia biogás óptima (kW)
+-Energía total generada (kWh/año)
+-Porcentaje de autosuficiencia (%)

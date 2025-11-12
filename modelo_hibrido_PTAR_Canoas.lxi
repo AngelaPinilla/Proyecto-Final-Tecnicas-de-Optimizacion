@@ -1,0 +1,27 @@
+B 3 C o m p i l a t i o n
+B 51 Equation Listing    SOLVE HIBRIDO Using LP From line 35
+D 54 Obj
+D 59 Area
+D 64 Biogas
+D 69 LimitesPV
+D 74 LimitesBG
+B 80 Column Listing      SOLVE HIBRIDO Using LP From line 35
+E 83 P_PV
+E 92 P_BG
+E 101 Z
+B 109 Range Statistics    SOLVE HIBRIDO Using LP From line 35
+B 120 Model Statistics    SOLVE HIBRIDO Using LP From line 35
+B 133 Solution Report     SOLVE HIBRIDO Using LP From line 35
+F 166 Obj
+F 167 Area
+F 168 Biogas
+F 169 LimitesPV
+F 170 LimitesBG
+G 180 P_PV
+G 181 P_BG
+G 182 Z
+B 194 E x e c u t i o n
+I 196 P_PV
+I 197 P_BG
+I 198 Z
+I 199 Autosuf
